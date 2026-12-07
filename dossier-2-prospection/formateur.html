@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace formateur · Le dossier Néolux</title>
+<link rel="stylesheet" href="../commun/style.css">
+</head>
+<body>
+<header class="bandeau">
+  <div class="marque">Atelier NTC · <span>Le dossier Néolux</span></div>
+  <div class="infos"><span class="pastille">Espace formateur</span></div>
+</header>
+
+<div id="porte" class="porte">
+  <h1>Espace formateur</h1>
+  <p>Réservé à l'animateur : corrigés, barème et grille du jury.
+  Code par défaut <b>neolux</b> (à changer dans le fichier).</p>
+  <label class="champ" style="width:100%">Code formateur
+    <input type="password" id="code" class="case" autocomplete="off">
+  </label>
+  <p class="erreur" id="err"></p>
+  <button class="bouton" id="entrer">Entrer</button>
+</div>
+
+<main id="contenu" hidden>
+  <p class="sous-titre">Correction de l'épreuve blanche</p>
+  <h1 class="titre-dossier" style="font-size:clamp(2.4rem,7vw,4rem)">Dossier Néolux<br>— corrigé</h1>
+
+  <div class="onglets" role="tablist">
+    <button role="tab" aria-selected="true" data-p="correction">Corrigé</button>
+    <button role="tab" aria-selected="false" data-p="bareme">Barème</button>
+    <button role="tab" aria-selected="false" data-p="jury">Grille du jury</button>
+    <button role="tab" aria-selected="false" data-p="animation">Animation</button>
+  </div>
+
+  <!-- CORRIGÉ -->
+  <section class="panneau" data-panneau="correction">
+    <h2>Phase 1 — Le ciblage</h2>
+    <p><b>Espérance de CA = potentiel × taux d'accès.</b> On prospecte les 4 meilleures espérances, pas les plus gros potentiels.</p>
+    <div class="tableau-defile">
+    <table>
+      <thead><tr><th class="texte">Prospect</th><th>Potentiel</th><th>Accès</th><th>Espérance</th><th class="texte">Priorité</th></tr></thead>
+      <tbody>
+        <tr><th class="texte">Clinique Belmont</th><td>90 000 €</td><td>50 %</td><td>45 000 €</td><td class="texte">① Cible</td></tr>
+        <tr><th class="texte">Logis 68 (bailleur)</th><td>75 000 €</td><td>60 %</td><td>45 000 €</td><td class="texte">② Cible</td></tr>
+        <tr><th class="texte">Mairie de Thann</th><td>60 000 €</td><td>70 %</td><td>42 000 €</td><td class="texte">③ Cible</td></tr>
+        <tr><th class="texte">Collège Diderot</th><td>40 000 €</td><td>80 %</td><td>32 000 €</td><td class="texte">④ Cible</td></tr>
+        <tr><th class="texte">Entrepôts Rhin</th><td>100 000 €</td><td>20 %</td><td>20 000 €</td><td class="texte">Secondaire</td></tr>
+        <tr><th class="texte">Hyper Est</th><td>120 000 €</td><td>15 %</td><td>18 000 €</td><td class="texte">Secondaire (piège)</td></tr>
+        <tr><th class="texte">Garage Leroy</th><td>8 000 €</td><td>90 %</td><td>7 200 €</td><td class="texte">Secondaire</td></tr>
+        <tr><th class="texte">Boulangerie Pain d'Or</th><td>5 000 €</td><td>95 %</td><td>4 750 €</td><td class="texte">Secondaire</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p><b>Le piège :</b> Hyper Est (120 k€) et Entrepôts Rhin (100 k€) attirent l'œil, mais leur accès est trop faible — espérance en bas de tableau.</p>
+
+    <h3>Les 3 constats attendus</h3>
+    <table class="niveaux"><tbody>
+      <tr><td>Hyper Est a le plus gros potentiel (120 k€) mais 15 % d'accès : espérance réelle 18 k€, en bas de liste.</td><td class="verdict vrai">À COCHER</td></tr>
+      <tr><td>Belmont et Logis 68 ont la meilleure espérance (45 k€) : cibles prioritaires.</td><td class="verdict vrai">À COCHER</td></tr>
+      <tr><td>Garage et boulangerie : faciles mais faible potentiel, en secondaire.</td><td class="verdict vrai">À COCHER</td></tr>
+      <tr><td>Viser d'abord les plus gros potentiels (Hyper Est, Entrepôts Rhin).</td><td class="verdict piege">PIÈGE — accès trop faible, espérance basse.</td></tr>
+      <tr><td>Commencer par les cibles les plus faciles pour gagner vite.</td><td class="verdict piege">PIÈGE — agenda plein, carnet de commandes vide.</td></tr>
+      <tr><td>Écarter le collège Diderot (petit potentiel).</td><td class="verdict piege">PIÈGE — 32 k€ d'espérance, 4ᵉ cible, à garder.</td></tr>
+    </tbody></table>
+
+    <h2>Phase 2 — Le plan de prospection</h2>
+    <p>Budget <b>6 points</b>. Les 3 bons canaux coûtent 2 + 1 + 1 = 4 points (il reste de la marge).</p>
+    <table class="niveaux"><tbody>
+      <tr><td>Visites terrain sur les 4 cibles prioritaires</td><td class="pts">+120 · 2 pts</td></tr>
+      <tr><td>Phoning préparé (CROC) sur les cibles</td><td class="pts">+120 · 1 pt</td></tr>
+      <tr><td>Demander des recommandations aux clients actuels</td><td class="pts">+120 · 1 pt</td></tr>
+      <tr><td>Relance LinkedIn des cibles</td><td class="pts">0 · complément neutre</td></tr>
+      <tr><td>Stand sur un salon grand public</td><td class="pts">−80 · piège (non ciblé, cher)</td></tr>
+      <tr><td>Mailing de masse sur tout le fichier</td><td class="pts">−80 · piège (arrosage)</td></tr>
+    </tbody></table>
+
+    <h2>Phase 3 — L'appel</h2>
+    <p>Méthode <b>CROC</b>, dans l'ordre :</p>
+    <table class="niveaux"><tbody>
+      <tr><td><b>1. Contact</b> — « Bonjour… vous avez deux minutes ? »</td><td class="pts">+40</td></tr>
+      <tr><td><b>2. Raison</b> — « Je vous appelle car… 40 % d'économie en LED. »</td><td class="pts">+40</td></tr>
+      <tr><td><b>3. Objectif</b> — « Un diagnostic gratuit, mardi ou jeudi ? »</td><td class="pts">+40</td></tr>
+      <tr><td><b>4. Conclusion</b> — « Parfait, je note jeudi 10 h, confirmation par mail. »</td><td class="pts">+40</td></tr>
+    </tbody></table>
+    <p>Objections (bonne réponse = ramener vers le rendez-vous) :</p>
+    <table class="niveaux"><tbody>
+      <tr><td>« On a déjà un fournisseur » → « …un diagnostic gratuit vous donne un point de comparaison, sans engagement. »</td><td class="verdict vrai">+60</td></tr>
+      <tr><td>« Envoyez une doc » → « Je vous l'envoie, et 10 min mardi pour l'adapter à vos locaux ? »</td><td class="verdict vrai">+60</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- BARÈME -->
+  <section class="panneau" data-panneau="bareme" hidden>
+    <h2>Barème (sur 1460 points)</h2>
+    <table class="niveaux"><tbody>
+      <tr><td>Espérances de CA — 8 cases</td><td class="pts">20 / case · 160</td></tr>
+      <tr><td>4 cibles prioritaires</td><td class="pts">+90 chacune · −60 par mauvaise</td></tr>
+      <tr><td>3 constats de ciblage</td><td class="pts">+100 · −60 par faux</td></tr>
+      <tr><td>Plan — 3 bons canaux</td><td class="pts">+120 chacun · piège −80</td></tr>
+      <tr><td>Appel CROC — 4 étapes</td><td class="pts">+40 par étape</td></tr>
+      <tr><td>2 objections</td><td class="pts">+60 chacune</td></tr>
+    </tbody></table>
+    <h3>Repères de niveau</h3>
+    <table class="niveaux"><tbody>
+      <tr><td>Maîtrise visée</td><td class="pts">≥ 900</td></tr>
+      <tr><td>Acquis, à consolider</td><td class="pts">650 – 899</td></tr>
+      <tr><td>Fragile</td><td class="pts">&lt; 650</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- GRILLE JURY -->
+  <section class="panneau" data-panneau="jury" hidden>
+    <h2>Grille d'évaluation — passage oral</h2>
+    <div class="tableau-defile">
+    <table class="niveaux">
+      <thead><tr><th class="texte">Critère</th><th class="texte">Non acquis</th><th class="texte">En cours</th><th class="texte">Acquis</th><th class="texte">Maîtrisé</th></tr></thead>
+      <tbody>
+        <tr><th class="texte">Logique de ciblage</th><td>Vise le plus gros</td><td>Cite l'espérance sans l'utiliser</td><td>Priorise par espérance</td><td>Justifie potentiel × accès, écarte les pièges</td></tr>
+        <tr><th class="texte">Plan de prospection</th><td>Canaux au hasard</td><td>Plan hors budget</td><td>Canaux ciblés</td><td>Mix réaliste, chiffré, priorisé</td></tr>
+        <tr><th class="texte">Conduite de l'appel</th><td>Pas de structure</td><td>CROC incomplet</td><td>CROC respecté</td><td>Fluide, oriente vers le RDV</td></tr>
+        <tr><th class="texte">Traitement des objections</th><td>Abandonne</td><td>Se justifie</td><td>Répond et rebondit</td><td>Transforme l'objection en RDV</td></tr>
+        <tr><th class="texte">Posture & expression</th><td>Lit ses notes</td><td>Hésitant</td><td>Clair</td><td>Convaincant, à l'aise</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3>Questions à poser par le jury</h3>
+    <ul>
+      <li>« Hyper Est, c'est 120 000 € de potentiel. Pourquoi ne pas foncer dessus ? »</li>
+      <li>« Combien de points votre plan coûte-t-il, et pourquoi pas le salon ? »</li>
+      <li>« Au téléphone : "on a déjà un fournisseur" — vous dites quoi ? »</li>
+      <li>« Votre objectif d'appel, c'est la vente ou le rendez-vous ? »</li>
+    </ul>
+  </section>
+
+  <!-- ANIMATION -->
+  <section class="panneau" data-panneau="animation" hidden>
+    <h2>Conseils d'animation</h2>
+    <ul>
+      <li><b>Timing</b> : 30 + 30 + 20 min à l'écrit, puis ~15 min d'oral par équipe.</li>
+      <li><b>Le piège clé</b> : les équipes foncent sur Hyper Est (le plus gros). Laissez-les, le débrief sur l'espérance de CA n'en est que plus parlant.</li>
+      <li><b>L'appel</b> : faites-le jouer à voix haute, formateur dans le rôle du prospect difficile.</li>
+      <li><b>Acquis clé</b> : on prospecte l'espérance (potentiel × accès), et un appel vise un rendez-vous, pas une vente immédiate.</li>
+      <li><b>Modifier</b> les prospects, le budget ou les textes : tout est en tête du fichier <code>jeu.js</code>.</li>
+    </ul>
+    <p><a href="index.html">← Revenir à l'épreuve</a></p>
+  </section>
+</main>
+
+<footer>Épreuve blanche NTC · Bloc 1 · usage interne formateur</footer>
+
+<script>
+  const CODE = 'neolux';
+  const porte = document.getElementById('porte'), contenu = document.getElementById('contenu');
+  function ouvrir() {
+    if (document.getElementById('code').value.trim().toLowerCase() === CODE) { porte.hidden = true; contenu.hidden = false; }
+    else document.getElementById('err').textContent = 'Code incorrect.';
+  }
+  document.getElementById('entrer').addEventListener('click', ouvrir);
+  document.getElementById('code').addEventListener('keydown', e => { if (e.key === 'Enter') ouvrir(); });
+  const onglets = document.querySelectorAll('.onglets button');
+  onglets.forEach(b => b.addEventListener('click', () => {
+    onglets.forEach(x => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('[data-panneau]').forEach(p => p.hidden = p.dataset.panneau !== b.dataset.p);
+  }));
+</script>
+</body>
+</html>

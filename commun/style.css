@@ -1,0 +1,154 @@
+/* Épreuves blanches NTC : styles communs (dossier Duroc, dossier 2) */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap');
+
+:root {
+  --acier: #24313d;      /* encre, bandeau */
+  --acier-2: #3d4d5c;
+  --beton: #e6e9ec;      /* fond */
+  --papier: #ffffff;
+  --trait: #c9d0d6;
+  --signal: #f2b705;     /* jaune signal : score, action principale */
+  --signal-fonce: #b88a00;
+  --juste: #2e7d4f;
+  --faux: #b8392b;
+  --texte: #1d262e;
+  --doux: #5b6873;
+  --rayon: 4px;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+body {
+  margin: 0;
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-variation-settings: 'wdth' 100;
+  color: var(--texte);
+  background: var(--beton);
+  line-height: 1.5;
+}
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+/* Bandeau */
+.bandeau {
+  background: var(--acier);
+  color: #fff;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: .7rem 1.5rem;
+  position: sticky; top: 0; z-index: 10;
+}
+.bandeau .marque { font-weight: 800; font-variation-settings: 'wdth' 80; font-size: 1.1rem; letter-spacing: .01em; }
+.bandeau .marque span { color: var(--signal); }
+.bandeau .infos { display: flex; gap: .6rem; align-items: center; font-size: .9rem; }
+.pastille { border: 1px solid var(--acier-2); border-radius: 99px; padding: .2rem .8rem; }
+.score { background: var(--signal); color: var(--acier); border-color: var(--signal); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+main { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+/* Titre du dossier : l'élément fort de la page */
+.titre-dossier {
+  font-weight: 900; font-variation-settings: 'wdth' 62;
+  font-size: clamp(3rem, 9vw, 6.2rem); line-height: .9;
+  margin: .2rem 0 1.4rem; color: var(--acier);
+  letter-spacing: -.01em;
+}
+.sous-titre { color: var(--doux); font-size: 1rem; margin: 0; }
+
+/* Fiche d'ordre de mission */
+.ordre {
+  background: var(--papier); border: 1px solid var(--trait); border-radius: var(--rayon);
+  border-top: 6px solid var(--acier);
+}
+.ordre-entete {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--trait);
+}
+.ordre-entete div { padding: .7rem 1rem; border-right: 1px solid var(--trait); }
+.ordre-entete div:last-child { border-right: 0; }
+.ordre-entete dt { font-size: .78rem; color: var(--doux); }
+.ordre-entete dd { margin: 0; font-weight: 700; }
+.ordre-corps { padding: 1.4rem 1.6rem 1.6rem; }
+.ordre-corps p { max-width: 70ch; }
+
+.mail {
+  border-left: 6px solid var(--signal);
+  background: #fbf6e6; padding: 1rem 1.2rem; margin: 1.2rem 0;
+}
+.mail .de { font-size: .85rem; color: var(--doux); margin-bottom: .3rem; }
+.mail p { margin: 0; }
+
+/* Les 4 phases : une vraie séquence, donc numérotée */
+.phases { list-style: none; padding: 0; margin: 1.6rem 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: ph; }
+.phases li { counter-increment: ph; padding: .9rem 1rem 1rem; border-top: 3px solid var(--trait); position: relative; }
+.phases li::before {
+  content: counter(ph); font-weight: 900; font-variation-settings: 'wdth' 62;
+  font-size: 2.4rem; line-height: 1; color: var(--acier); display: block; margin-bottom: .3rem;
+}
+.phases li.en-cours { border-top-color: var(--signal); }
+.phases h3 { margin: 0 0 .2rem; font-size: 1rem; }
+.phases .duree { font-size: .82rem; color: var(--doux); }
+.phases p { margin: .4rem 0 0; font-size: .9rem; }
+
+.regle { background: var(--beton); padding: .8rem 1rem; border-radius: var(--rayon); font-size: .95rem; }
+
+.depart { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin-top: 1.4rem; }
+label.champ { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .9rem; }
+input[type=text], input[type=password], input.case {
+  font: inherit; padding: .55rem .7rem; border: 1px solid var(--trait); border-radius: var(--rayon); min-width: 16rem;
+}
+.bouton {
+  font: inherit; font-weight: 800; cursor: pointer;
+  background: var(--signal); color: var(--acier); border: 0; border-radius: var(--rayon);
+  padding: .7rem 1.3rem; font-variation-settings: 'wdth' 90;
+}
+.bouton:hover { background: #ffc81a; }
+.bouton.discret { background: transparent; border: 1px solid var(--acier); }
+
+footer { text-align: center; color: var(--doux); font-size: .82rem; padding: 2rem 1rem; }
+footer a { color: inherit; }
+
+/* Espace formateur */
+.onglets { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 2px solid var(--acier); margin: 1rem 0 0; }
+.onglets button {
+  font: inherit; font-size: .92rem; background: none; border: 0; cursor: pointer;
+  padding: .6rem 1rem; color: var(--doux); border-bottom: 4px solid transparent; margin-bottom: -2px;
+}
+.onglets button[aria-selected=true] { color: var(--acier); font-weight: 800; border-bottom-color: var(--signal); }
+.panneau { background: var(--papier); border: 1px solid var(--trait); border-top: 0; padding: 1.4rem 1.6rem; }
+.panneau h2 { font-variation-settings: 'wdth' 75; font-weight: 800; margin-top: 0; }
+.panneau h3 { margin-bottom: .4rem; }
+
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { border: 1px solid var(--trait); padding: .45rem .6rem; text-align: right; vertical-align: top; }
+th:first-child, td:first-child, td.texte, th.texte { text-align: left; }
+thead th { background: var(--acier); color: #fff; font-weight: 600; }
+tbody th { background: #f3f5f7; font-weight: 700; }
+td .calc { display: block; font-size: .76rem; color: var(--doux); }
+.tableau-defile { overflow-x: auto; }
+
+.verdict { font-weight: 800; }
+.verdict.vrai { color: var(--juste); white-space: nowrap; }
+.verdict.piege { color: var(--faux); }
+.niveaux td { text-align: left; }
+.niveaux td:first-child { width: 58%; }
+.niveaux td.pts { text-align: right; white-space: nowrap; font-weight: 700; width: 1%; }
+.niveaux.jury-grille td:first-child, .niveaux .verdict { width: auto; }
+
+.porte { max-width: 26rem; margin: 3rem auto; background: var(--papier); border: 1px solid var(--trait); border-top: 6px solid var(--acier); padding: 1.6rem; }
+.porte h1 { font-variation-settings: 'wdth' 70; margin-top: 0; }
+.erreur { color: var(--faux); font-size: .9rem; min-height: 1.3em; }
+.note-impr { color: var(--doux); font-size: .85rem; }
+
+@media (max-width: 760px) {
+  html { font-size: 16px; }
+  .ordre-entete { grid-template-columns: 1fr 1fr; }
+  .ordre-entete div:nth-child(2) { border-right: 0; }
+  .ordre-entete div:nth-child(-n+2) { border-bottom: 1px solid var(--trait); }
+  .phases { grid-template-columns: 1fr 1fr; }
+  .panneau { padding: 1rem; }
+}
+@media print {
+  .bandeau, .onglets, footer, .bouton { display: none !important; }
+  body { background: #fff; }
+  .panneau { display: block !important; border: 0; page-break-after: always; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épreuves blanches NTC · Atelier</title>
+<meta name="claude:search" content="Trois épreuves blanches interactives pour le titre professionnel Négociateur technico-commercial (Bloc 1). Chaque dossier est une étude de cas d'entreprise en 4 phases : tableau de bord à calculer, diagnostic, plan d'actions sous budget, passage devant le jury, avec score et correction automatique. Thèmes : analyser ses performances, organiser une prospection, diagnostiquer une équipe. Ressemble à un quiz d'entraînement ou un serious game de formation commerciale.">
+<link rel="stylesheet" href="commun/style.css">
+<style>
+  .portail { max-width: 1000px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+  .intro { max-width: 60ch; color: var(--doux); font-size: 1.05rem; }
+  .dossiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(258px, 1fr)); gap: 1.2rem; margin: 2rem 0; }
+  .d-carte { display: flex; flex-direction: column; background: var(--papier); border: 1px solid var(--trait);
+    border-top: 6px solid var(--acier); border-radius: var(--rayon); padding: 1.6rem; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+  .d-carte:hover { border-top-color: var(--signal); transform: translateY(-2px); }
+  .d-num { font-weight: 900; font-variation-settings: 'wdth' 62; font-size: 2.6rem; line-height: 1; color: var(--acier); }
+  .d-carte h2 { font-variation-settings: 'wdth' 75; font-weight: 800; margin: .3rem 0 .2rem; font-size: 1.5rem; }
+  .d-comp { color: var(--signal-fonce); font-weight: 700; font-size: .85rem; margin-bottom: .6rem; }
+  .d-carte p { margin: 0 0 1.2rem; font-size: .95rem; }
+  .d-carte .go { margin-top: auto; font-weight: 800; color: var(--acier); }
+</style>
+</head>
+<body>
+<header class="bandeau">
+  <div class="marque">Atelier NTC · <span>Épreuves blanches</span></div>
+  <div class="infos"><span class="pastille">Bloc 1</span></div>
+</header>
+
+<main class="portail">
+  <p class="sous-titre">Titre professionnel Négociateur technico-commercial</p>
+  <h1 class="titre-dossier" style="font-size:clamp(2.6rem,8vw,5rem)">Trois dossiers<br>pour s'entraîner</h1>
+  <p class="intro">Trois cas d'entreprise à traiter en équipe, comme à l'examen : on analyse,
+  on décide, on présente au jury. Chaque bonne réponse rapporte des points, chaque erreur en coûte.
+  Choisissez un dossier pour commencer.</p>
+
+  <div class="dossiers">
+    <a class="d-carte" href="dossier-1-pilotage/index.html">
+      <div class="d-num">1</div>
+      <h2>Le dossier Duroc</h2>
+      <div class="d-comp">Analyser ses performances</div>
+      <p>Un négoce de matériaux, trois commerciaux, un trimestre décevant. Montez le tableau de bord,
+      trouvez ce qui cloche pour chacun et proposez un plan d'actions chiffré.</p>
+      <span class="go">Ouvrir le dossier →</span>
+    </a>
+    <a class="d-carte" href="dossier-2-prospection/index.html">
+      <div class="d-num">2</div>
+      <h2>Le dossier Néolux</h2>
+      <div class="d-comp">Organiser une prospection</div>
+      <p>Un fabricant d'éclairage LED, un territoire neuf, huit prospects. Ciblez les bons,
+      bâtissez votre plan de prospection et préparez l'appel qui décroche le rendez-vous.</p>
+      <span class="go">Ouvrir le dossier →</span>
+    </a>
+    <a class="d-carte" href="dossier-3-bilan/index.html">
+      <div class="d-num">3</div>
+      <h2>Le dossier Movéo</h2>
+      <div class="d-comp">Diagnostiquer et développer une équipe</div>
+      <p>Du mobilier professionnel, une équipe aux résultats contrastés. La moyenne dit « tout va bien » :
+      à vous de voir qui consolider, qui corriger, qui développer.</p>
+      <span class="go">Ouvrir le dossier →</span>
+    </a>
+  </div>
+</main>
+
+<footer>
+  Épreuves blanches · Bloc 1 · Négociateur technico-commercial.
+  Espace formateur accessible en bas de chaque dossier (code réservé).
+</footer>
+</body>
+</html>

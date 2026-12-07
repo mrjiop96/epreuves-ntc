@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace formateur · Le dossier Movéo</title>
+<link rel="stylesheet" href="../commun/style.css">
+</head>
+<body>
+<header class="bandeau">
+  <div class="marque">Atelier NTC · <span>Le dossier Movéo</span></div>
+  <div class="infos"><span class="pastille">Espace formateur</span></div>
+</header>
+
+<div id="porte" class="porte">
+  <h1>Espace formateur</h1>
+  <p>Réservé à l'animateur : corrigés, barème et grille du jury.
+  Code par défaut <b>moveo</b> (à changer dans le fichier).</p>
+  <label class="champ" style="width:100%">Code formateur
+    <input type="password" id="code" class="case" autocomplete="off">
+  </label>
+  <p class="erreur" id="err"></p>
+  <button class="bouton" id="entrer">Entrer</button>
+</div>
+
+<main id="contenu" hidden>
+  <p class="sous-titre">Correction de l'épreuve blanche</p>
+  <h1 class="titre-dossier" style="font-size:clamp(2.4rem,7vw,4rem)">Dossier Movéo<br>— corrigé</h1>
+
+  <div class="onglets" role="tablist">
+    <button role="tab" aria-selected="true" data-p="correction">Corrigé</button>
+    <button role="tab" aria-selected="false" data-p="bareme">Barème</button>
+    <button role="tab" aria-selected="false" data-p="jury">Grille du jury</button>
+    <button role="tab" aria-selected="false" data-p="animation">Animation</button>
+  </div>
+
+  <!-- CORRIGÉ -->
+  <section class="panneau" data-panneau="correction">
+    <h2>Phase 1 — Le tableau de bord</h2>
+    <p>Objectif par commercial : <b>200 000 €</b> de CA net, taux de marque cible <b>32 %</b>.
+    Coût d'un commercial : <b>30 000 €</b>. <b>Le piège du dossier :</b> l'équipe est globalement dans ses objectifs,
+    mais la moyenne masque trois profils opposés.</p>
+    <div class="tableau-defile">
+    <table>
+      <thead><tr><th class="texte">Indicateur</th><th>Inès</th><th>Hakim</th><th>Léa</th><th>Équipe</th></tr></thead>
+      <tbody>
+        <tr><th class="texte">CA net</th><td>230 000 €</td><td>210 000 €</td><td>165 000 €</td><td>605 000 €</td></tr>
+        <tr><th class="texte">Réalisation objectif CA</th><td>115,0 %</td><td>105,0 %</td><td>82,5 %</td><td>100,8 %</td></tr>
+        <tr><th class="texte">Évolution CA net N/N-1</th><td>+8,0 %</td><td>+4,0 %</td><td>+20,0 %</td><td>—</td></tr>
+        <tr><th class="texte">Taux de marque</th><td>34,0 %</td><td>26,0 %</td><td>36,0 %</td><td>31,8 %</td></tr>
+        <tr><th class="texte">Taux de transformation</th><td>60,0 %</td><td>70,0 %</td><td>75,0 %</td><td>—</td></tr>
+        <tr><th class="texte">CA net par visite</th><td>2 300 €</td><td>1 750 €</td><td>2 750 €</td><td>—</td></tr>
+        <tr><th class="texte">Rentabilité (marge − coût)</th><td>48 200 €</td><td>24 600 €</td><td>29 400 €</td><td>102 200 €</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Marge de l'équipe : <b>192 200 €</b> pour un objectif de <b>192 000 €</b>, soit <b>100,1 %</b>.
+    Tout semble bon « en moyenne » — c'est justement le piège : il faut lire chaque commercial.</p>
+
+    <h3>Les 3 constats attendus (forces ET faiblesses)</h3>
+    <table class="niveaux"><tbody>
+      <tr><td>Inès dépasse ses deux objectifs (CA 115 %, marge 34 % &gt; 32 %) : méthode à diffuser.</td><td class="verdict vrai">À COCHER</td></tr>
+      <tr><td>Hakim atteint son CA (105 %) mais marge la plus faible (26 %, sous la cible) : remises à encadrer.</td><td class="verdict vrai">À COCHER</td></tr>
+      <tr><td>Léa sous l'objectif de CA (82 %) mais meilleure marge (36 %), meilleur CA/visite et +20 % : talent à développer.</td><td class="verdict vrai">À COCHER</td></tr>
+      <tr><td>Dans l'ensemble, l'équipe est en échec ce trimestre.</td><td class="verdict piege">PIÈGE — CA et marge d'équipe à ~101 % ; les difficultés sont individuelles.</td></tr>
+      <tr><td>Léa est la moins performante, à recadrer.</td><td class="verdict piege">PIÈGE — meilleure marge + plus forte progression : à développer.</td></tr>
+      <tr><td>Hakim est le meilleur : il signe le plus de commandes.</td><td class="verdict piege">PIÈGE — le plus de volume, mais il détruit de la marge.</td></tr>
+      <tr><td>Aligner l'équipe sur la méthode de Hakim (volume).</td><td class="verdict piege">PIÈGE — généraliser ses remises aggraverait la marge.</td></tr>
+      <tr><td>La marge de l'équipe s'effondre, revoir les prix d'achat.</td><td class="verdict piege">PIÈGE — marge d'équipe à 101 % ; le souci est localisé (Hakim).</td></tr>
+    </tbody></table>
+
+    <h2>Phase 2 — Le diagnostic (posture par commercial)</h2>
+    <table class="niveaux"><tbody>
+      <tr><td><b>Inès</b> → <b>Consolider</b> et diffuser sa méthode</td><td class="verdict vrai">+60</td></tr>
+      <tr><td><b>Hakim</b> → <b>Corriger</b> : encadrer ses remises</td><td class="verdict vrai">+60</td></tr>
+      <tr><td><b>Léa</b> → <b>Développer</b> : lui donner du volume</td><td class="verdict vrai">+60</td></tr>
+    </tbody></table>
+
+    <h2>Phase 3 — Le plan (un levier par profil)</h2>
+    <p>Budget <b>6 points</b>. Les 3 bonnes actions coûtent 2 + 2 + 2 = 6.</p>
+    <table class="niveaux"><tbody>
+      <tr><td>Atelier : Inès partage sa méthode → <b>diffuser</b></td><td class="pts">+120 · 2 pts</td></tr>
+      <tr><td>Cadre de remise pour Hakim → <b>corriger la marge</b></td><td class="pts">+120 · 2 pts</td></tr>
+      <tr><td>Plus de prospects à Léa → <b>développer le volume</b></td><td class="pts">+120 · 2 pts</td></tr>
+      <tr><td>Sanctionner Léa</td><td class="pts">−80 · piège</td></tr>
+      <tr><td>Généraliser les remises de Hakim</td><td class="pts">−80 · piège</td></tr>
+      <tr><td>Prime au plus gros CA brut</td><td class="pts">−80 · piège</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- BARÈME -->
+  <section class="panneau" data-panneau="bareme" hidden>
+    <h2>Barème (sur 1340 points)</h2>
+    <table class="niveaux"><tbody>
+      <tr><td>Tableau de bord — 25 cases</td><td class="pts">20 / case · 500</td></tr>
+      <tr><td>3 constats</td><td class="pts">+100 · −60 par faux</td></tr>
+      <tr><td>Diagnostic — 3 postures</td><td class="pts">+60 chacune</td></tr>
+      <tr><td>Plan — 3 bonnes actions</td><td class="pts">+120 chacune · piège −80</td></tr>
+    </tbody></table>
+    <h3>Repères de niveau</h3>
+    <table class="niveaux"><tbody>
+      <tr><td>Maîtrise visée</td><td class="pts">≥ 850</td></tr>
+      <tr><td>Acquis, à consolider</td><td class="pts">650 – 849</td></tr>
+      <tr><td>Fragile</td><td class="pts">&lt; 650</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- GRILLE JURY -->
+  <section class="panneau" data-panneau="jury" hidden>
+    <h2>Grille d'évaluation — passage oral</h2>
+    <div class="tableau-defile">
+    <table class="niveaux">
+      <thead><tr><th class="texte">Critère</th><th class="texte">Non acquis</th><th class="texte">En cours</th><th class="texte">Acquis</th><th class="texte">Maîtrisé</th></tr></thead>
+      <tbody>
+        <tr><th class="texte">Lecture au-delà de la moyenne</th><td>S'arrête à « l'équipe va bien »</td><td>Voit un écart</td><td>Distingue les 3 profils</td><td>Relie chaque profil à une décision</td></tr>
+        <tr><th class="texte">Diagnostic nuancé</th><td>Tout le monde pareil</td><td>1 profil juste</td><td>2 profils justes</td><td>Consolider / corriger / développer, à bon escient</td></tr>
+        <tr><th class="texte">Plan par profil</th><td>Actions génériques</td><td>Sans cible</td><td>Un levier par profil</td><td>Priorisé, chiffré, dans le budget</td></tr>
+        <tr><th class="texte">Posture managériale</th><td>Sanctionne le talent</td><td>Hésite</td><td>Valorise et corrige</td><td>Développe, encadre, diffuse</td></tr>
+        <tr><th class="texte">Expression & réponses</th><td>Lit ses notes</td><td>Hésitant</td><td>Clair</td><td>Convaincant face à l'objection</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3>Questions à poser par le jury</h3>
+    <ul>
+      <li>« L'équipe est à 101 % de ses objectifs. Où est le problème, alors ? »</li>
+      <li>« Léa est sous son objectif de CA. Pourquoi ne pas la recadrer ? »</li>
+      <li>« Hakim signe le plus de commandes. Pourquoi parler de le corriger ? »</li>
+      <li>« Votre plan coûte combien, et qu'attendez-vous de chaque action ? »</li>
+    </ul>
+  </section>
+
+  <!-- ANIMATION -->
+  <section class="panneau" data-panneau="animation" hidden>
+    <h2>Conseils d'animation</h2>
+    <ul>
+      <li><b>Objectif du dossier</b> : apprendre à ne pas se fier à la moyenne. L'équipe « va bien » globalement, mais trois profils très différents se cachent derrière.</li>
+      <li><b>Le piège</b> : les équipes concluent « tout va bien » ou sanctionnent Léa (sous objectif). Laissez-les, le débrief sur les trois postures est le cœur de la séance.</li>
+      <li><b>Les trois postures</b> à faire verbaliser : consolider/diffuser (Inès), corriger (Hakim), développer (Léa).</li>
+      <li><b>Modifier</b> les chiffres, le budget ou les textes : tout est en tête du fichier <code>jeu.js</code>.</li>
+    </ul>
+    <p><a href="index.html">← Revenir à l'épreuve</a></p>
+  </section>
+</main>
+
+<footer>Épreuve blanche NTC · Bloc 1 · usage interne formateur</footer>
+
+<script>
+  const CODE = 'moveo';
+  const porte = document.getElementById('porte'), contenu = document.getElementById('contenu');
+  function ouvrir() {
+    if (document.getElementById('code').value.trim().toLowerCase() === CODE) { porte.hidden = true; contenu.hidden = false; }
+    else document.getElementById('err').textContent = 'Code incorrect.';
+  }
+  document.getElementById('entrer').addEventListener('click', ouvrir);
+  document.getElementById('code').addEventListener('keydown', e => { if (e.key === 'Enter') ouvrir(); });
+  const onglets = document.querySelectorAll('.onglets button');
+  onglets.forEach(b => b.addEventListener('click', () => {
+    onglets.forEach(x => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('[data-panneau]').forEach(p => p.hidden = p.dataset.panneau !== b.dataset.p);
+  }));
+</script>
+</body>
+</html>

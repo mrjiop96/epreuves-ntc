@@ -1,0 +1,74 @@
+/* Styles propres aux phases jouables du dossier Duroc */
+
+.fil { display: flex; gap: .4rem; flex-wrap: wrap; margin: 0 0 1.5rem; font-size: .85rem; }
+.fil span { padding: .25rem .7rem; border-radius: 99px; background: var(--papier); border: 1px solid var(--trait); color: var(--doux); }
+.fil span.actif { background: var(--acier); color: #fff; border-color: var(--acier); }
+.fil span.fait { border-color: var(--juste); color: var(--juste); }
+
+.carte { background: var(--papier); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 1.4rem 1.6rem; margin-bottom: 1.4rem; }
+.carte h2 { margin-top: 0; font-variation-settings: 'wdth' 78; font-weight: 800; }
+.minuteur { float: right; font-weight: 700; color: var(--doux); font-variant-numeric: tabular-nums; }
+.consigne { background: var(--beton); padding: .8rem 1rem; border-radius: var(--rayon); font-size: .95rem; }
+
+/* Grille du tableau de bord à remplir */
+.grille input.case { min-width: 0; width: 100%; text-align: right; padding: .4rem .5rem; }
+.grille input.case.juste { background: #e7f3ec; border-color: var(--juste); }
+.grille input.case.faux { background: #fcecea; border-color: var(--faux); }
+.grille td { padding: .3rem .4rem; }
+.grille .unite { font-size: .7rem; color: var(--doux); font-weight: 400; display: block; }
+
+/* Constats à cocher */
+.constats { list-style: none; padding: 0; margin: 0; }
+.constats li { display: flex; gap: .7rem; align-items: start; padding: .7rem 0; border-bottom: 1px solid var(--trait); }
+.constats li:last-child { border-bottom: 0; }
+.constats input { margin-top: .25rem; width: 1.15rem; height: 1.15rem; flex: 0 0 auto; }
+.constats li.bon { background: #e7f3ec; }
+.constats li.mauvais { background: #fcecea; }
+.constats .expl { display: block; font-size: .85rem; margin-top: .3rem; }
+.constats .expl.v { color: var(--juste); }
+.constats .expl.f { color: var(--faux); }
+
+/* Enquête : jetons + documents */
+.jetons { font-weight: 700; }
+.jetons b { color: var(--signal-fonce); font-size: 1.2rem; }
+.docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .8rem; margin: 1rem 0; }
+.doc { border: 1px solid var(--trait); border-radius: var(--rayon); padding: .9rem 1rem; background: #fafbfc; }
+.doc h4 { margin: 0 0 .3rem; }
+.doc button { font: inherit; cursor: pointer; background: var(--acier); color: #fff; border: 0; border-radius: var(--rayon); padding: .4rem .8rem; font-size: .85rem; }
+.doc button:disabled { background: var(--trait); cursor: default; }
+.doc .contenu { font-size: .9rem; margin-top: .5rem; }
+.doc.ouvert { background: #fff; border-color: var(--acier); }
+
+.enquete-q { margin: 1.2rem 0; }
+.enquete-q p { margin: 0 0 .4rem; font-weight: 600; }
+.enquete-q label { display: block; padding: .4rem .6rem; border: 1px solid var(--trait); border-radius: var(--rayon); margin-bottom: .4rem; cursor: pointer; }
+.enquete-q label:has(input:checked) { border-color: var(--acier); background: var(--beton); }
+
+/* Plan d'actions */
+.budget { font-weight: 700; margin-bottom: 1rem; }
+.budget b { font-size: 1.2rem; }
+.actions { list-style: none; padding: 0; margin: 0; }
+.actions li { display: flex; gap: .7rem; align-items: start; padding: .7rem 0; border-bottom: 1px solid var(--trait); }
+.actions input { margin-top: .2rem; width: 1.15rem; height: 1.15rem; flex: 0 0 auto; }
+.actions .cout { margin-left: auto; white-space: nowrap; color: var(--doux); font-weight: 700; }
+
+.resultat { text-align: center; padding: 1rem 0; }
+.resultat .gros { font-size: clamp(3rem, 12vw, 5rem); font-weight: 900; font-variation-settings: 'wdth' 62; color: var(--acier); line-height: 1; }
+.resultat .niveau { font-size: 1.2rem; font-weight: 700; margin: .4rem 0 1rem; }
+.bilan { text-align: left; max-width: 46rem; margin: 1rem auto; }
+.bilan li { margin: .4rem 0; }
+
+.actions-bas { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.4rem; }
+.retour { color: var(--doux); font-size: .85rem; }
+.feedback { margin-top: 1rem; font-weight: 600; }
+.feedback.ok { color: var(--juste); }
+.feedback.ko { color: var(--faux); }
+
+/* Dossier 2 : ordonnancement CROC */
+.croc { list-style: none; padding: 0; margin: 1rem 0; }
+.croc li { display: flex; gap: .8rem; align-items: start; padding: .7rem 0; border-bottom: 1px solid var(--trait); }
+.croc select { font: inherit; padding: .3rem .4rem; border: 1px solid var(--trait); border-radius: var(--rayon); flex: 0 0 auto; }
+.croc .etape { flex: 1; }
+.croc li.juste { background: #e7f3ec; }
+.croc li.faux { background: #fcecea; }
+.pastille-col { display: inline-block; min-width: 1.4rem; text-align: center; font-weight: 800; color: var(--signal-fonce); }

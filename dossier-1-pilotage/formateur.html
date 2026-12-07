@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace formateur · Le dossier Duroc</title>
+<link rel="stylesheet" href="../commun/style.css">
+</head>
+<body>
+<header class="bandeau">
+  <div class="marque">Atelier NTC · <span>Le dossier Duroc</span></div>
+  <div class="infos"><span class="pastille">Espace formateur</span></div>
+</header>
+
+<!-- Porte d'entrée : simple garde, pas un vrai secret -->
+<div id="porte" class="porte">
+  <h1>Espace formateur</h1>
+  <p>Réservé à l'animateur de la séance : corrigés, barème et grille du jury.
+  Code par défaut <b>duroc</b> (à changer dans le fichier).</p>
+  <label class="champ" style="width:100%">Code formateur
+    <input type="password" id="code" class="case" autocomplete="off">
+  </label>
+  <p class="erreur" id="err"></p>
+  <button class="bouton" id="entrer">Entrer</button>
+</div>
+
+<main id="contenu" hidden>
+  <p class="sous-titre">Correction de l'épreuve blanche</p>
+  <h1 class="titre-dossier" style="font-size:clamp(2.4rem,7vw,4rem)">Dossier Duroc<br>— corrigé</h1>
+
+  <div class="onglets" role="tablist">
+    <button role="tab" aria-selected="true" data-p="correction">Corrigé</button>
+    <button role="tab" aria-selected="false" data-p="bareme">Barème</button>
+    <button role="tab" aria-selected="false" data-p="jury">Grille du jury</button>
+    <button role="tab" aria-selected="false" data-p="animation">Animation</button>
+  </div>
+
+  <!-- CORRIGÉ -->
+  <section class="panneau" data-panneau="correction">
+    <h2>Phase 1 — Le tableau de bord</h2>
+    <p>Objectif par commercial : <b>260 000 €</b> de CA net, taux de marque cible <b>30 %</b>.
+    Coût d'un commercial : <b>32 000 €</b> / trimestre. Le <b>CA net</b> = CA brut − avoirs : c'est le piège central du dossier.</p>
+    <div class="tableau-defile">
+    <table>
+      <thead><tr><th class="texte">Indicateur</th><th>Sophie</th><th>Malik</th><th>Bertrand</th><th>Équipe</th></tr></thead>
+      <tbody>
+        <tr><th class="texte">CA brut</th><td>306 000 €</td><td>214 000 €</td><td>278 000 €</td><td>798 000 €</td></tr>
+        <tr><th class="texte">Avoirs / retours</th><td>46 000 €<span class="calc">15,0 %</span></td><td>4 000 €<span class="calc">1,9 %</span></td><td>6 000 €<span class="calc">2,2 %</span></td><td>56 000 €</td></tr>
+        <tr><th class="texte">CA net</th><td>260 000 €</td><td>210 000 €</td><td>272 000 €</td><td>742 000 €</td></tr>
+        <tr><th class="texte">Réalisation objectif CA</th><td>100,0 %</td><td>80,8 %</td><td>104,6 %</td><td>95,1 %</td></tr>
+        <tr><th class="texte">Évolution CA net N/N-1</th><td>+3,2 %</td><td>−12,9 %</td><td>+9,2 %</td><td>—</td></tr>
+        <tr><th class="texte">Taux de marque</th><td>26,2 %</td><td>30,0 %</td><td>24,0 %</td><td>26,5 %</td></tr>
+        <tr><th class="texte">Taux de transformation (cmd/devis)</th><td>50,0 %</td><td>44,3 %</td><td>61,1 %</td><td>—</td></tr>
+        <tr><th class="texte">CA net par visite</th><td>1 268 €</td><td>1 400 €</td><td>1 157 €</td><td>—</td></tr>
+        <tr><th class="texte">Rentabilité (marge − coût)</th><td>36 120 €</td><td>31 000 €</td><td>33 280 €</td><td>100 400 €</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Marge de l'équipe : <b>196 400 €</b> pour un objectif de <b>234 000 €</b>, soit <b>83,9 %</b>.
+    Le CA « tient » (95 %) mais la marge décroche : c'est le vrai message du trimestre.</p>
+
+    <h3>Les 3 constats attendus</h3>
+    <table class="niveaux">
+      <tbody>
+        <tr><td>Sophie paraît en tête (306 000 € de CA) mais après 15 % d'avoirs son CA net tombe à 260 000 € : elle atteint tout juste l'objectif et ses retours plombent sa marge (26 %).</td><td class="verdict vrai">À COCHER</td></tr>
+        <tr><td>Malik a le moins de visites de l'équipe (150) et son CA net recule de 13 % : la panne est en amont. Quand il vend, il vend bien (meilleur CA par visite, marge à 30 %).</td><td class="verdict vrai">À COCHER</td></tr>
+        <tr><td>Bertrand fait du volume (meilleure transformation, 61 %) mais sa marge est la plus faible de l'équipe : taux de marque à 24 %, bien sous la cible de 30 %.</td><td class="verdict vrai">À COCHER</td></tr>
+        <tr><td>Sophie est la meilleure commerciale : elle dépasse largement son objectif de CA.</td><td class="verdict piege">PIÈGE — vrai sur le brut seulement ; en net elle est pile à l'objectif.</td></tr>
+        <tr><td>Le problème de Malik, c'est qu'il transforme mal ses devis en commandes.</td><td class="verdict piege">PIÈGE — sa transfo est faible, mais la panne est en amont (prospection) ; son CA/visite est le meilleur.</td></tr>
+        <tr><td>L'équipe atteint 95 % de son objectif : les résultats sont globalement satisfaisants.</td><td class="verdict piege">PIÈGE — la marge n'est qu'à 84 % de l'objectif ; c'est là que ça fait mal.</td></tr>
+        <tr><td>La marge baisse parce que le fournisseur a augmenté ses prix d'achat.</td><td class="verdict piege">PIÈGE — causes internes (avoirs de Sophie, remises de Bertrand), pas le fournisseur. Voir phase 2.</td></tr>
+        <tr><td>Bertrand est le moteur de l'équipe : il faut généraliser sa méthode.</td><td class="verdict piege">PIÈGE — sa méthode détruit la marge ; à ne surtout pas généraliser.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Phase 2 — L'enquête (cause de chaque problème)</h2>
+    <p>4 jetons pour 5 documents. Les trois bons documents donnent la cause ; un document est un leurre, le cinquième est accessoire.</p>
+    <table class="niveaux">
+      <tbody>
+        <tr><td><b>Avoirs de Sophie</b> → <i>Registre SAV</i> : elle promet des délais et des produits qu'elle ne vérifie pas en stock ; commandes retournées. <b>Cause : survente / promesses non tenues.</b></td><td class="verdict vrai">BON DOC</td></tr>
+        <tr><td><b>Chute d'activité de Malik</b> → <i>Agenda / CRM</i> : un gros compte en litige le monopolise, il ne prospecte plus. <b>Cause : plus de temps de prospection.</b></td><td class="verdict vrai">BON DOC</td></tr>
+        <tr><td><b>Marge de Bertrand</b> → <i>Historique des remises</i> : remise accordée dès le premier refus, sans contrepartie. <b>Cause : remises systématiques.</b></td><td class="verdict vrai">BON DOC</td></tr>
+        <tr><td><i>Note du fournisseur</i> : prix d'achat stables depuis 18 mois.</td><td class="verdict piege">LEURRE — sert à écarter le constat « c'est le fournisseur ».</td></tr>
+        <tr><td><i>Météo commerciale régionale</i> : marché du bâtiment stable.</td><td class="verdict piege">ACCESSOIRE — aucune cause ici ; coûte un jeton pour rien.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Phase 3 — Le plan d'actions</h2>
+    <p>Budget de <b>6 points d'effort</b>. Une action ne rapporte que si elle traite une cause trouvée en phase 2 et vise le bon indicateur.</p>
+    <table class="niveaux">
+      <tbody>
+        <tr><td>Procédure de vérification stock + délai avant promesse client (Sophie) → <b>avoirs ↓, taux de marque ↑</b></td><td class="pts">+120 · 2 pts</td></tr>
+        <tr><td>Rendre le litige du gros compte au support, replanifier 1 journée de prospection / semaine (Malik) → <b>visites ↑, CA ↑</b></td><td class="pts">+120 · 2 pts</td></tr>
+        <tr><td>Cadre de négociation : remise contre contrepartie (volume, délai de paiement) (Bertrand) → <b>taux de marque ↑</b></td><td class="pts">+120 · 2 pts</td></tr>
+        <tr><td>Prime sur le CA brut de toute l'équipe</td><td class="pts">−80 · piège (aggrave avoirs et remises)</td></tr>
+        <tr><td>Remise générale pour relancer le volume</td><td class="pts">−80 · piège (détruit encore la marge)</td></tr>
+        <tr><td>Changer de fournisseur</td><td class="pts">0 · hors cause (prix stables)</td></tr>
+      </tbody>
+    </table>
+    <p>Plan parfait = les 3 bonnes actions, pile dans le budget. Choisir un piège fait perdre des points et du budget.</p>
+  </section>
+
+  <!-- BARÈME -->
+  <section class="panneau" data-panneau="bareme" hidden>
+    <h2>Barème (sur 1000 points)</h2>
+    <table class="niveaux">
+      <tbody>
+        <tr><td>Tableau de bord — 25 cases justes</td><td class="pts">20 pts / case · 500</td></tr>
+        <tr><td>Les 3 constats justes</td><td class="pts">+100 chacun · −60 par constat faux coché</td></tr>
+        <tr><td>Enquête — bonne cause par problème (×3)</td><td class="pts">+60 chacun · jeton gâché −20</td></tr>
+        <tr><td>Plan d'actions — 3 bonnes actions</td><td class="pts">+120 chacune · piège −80</td></tr>
+      </tbody>
+    </table>
+    <h3>Repères de niveau</h3>
+    <table class="niveaux">
+      <tbody>
+        <tr><td>Maîtrise visée (prêt pour l'examen)</td><td class="pts">≥ 850</td></tr>
+        <tr><td>Acquis, à consolider</td><td class="pts">650 – 849</td></tr>
+        <tr><td>Fragile — refaire l'analyse avec le formateur</td><td class="pts">&lt; 650</td></tr>
+      </tbody>
+    </table>
+    <p class="note-impr">Imprimer cette page (Ctrl+P) donne une feuille de correction par onglet.</p>
+  </section>
+
+  <!-- GRILLE JURY -->
+  <section class="panneau" data-panneau="jury" hidden>
+    <h2>Grille d'évaluation — passage oral (phase 4)</h2>
+    <p>À remplir pendant la présentation de l'équipe. 4 niveaux par critère.</p>
+    <div class="tableau-defile">
+    <table class="niveaux">
+      <thead><tr><th class="texte">Critère</th><th class="texte">Non acquis</th><th class="texte">En cours</th><th class="texte">Acquis</th><th class="texte">Maîtrisé</th></tr></thead>
+      <tbody>
+        <tr><th class="texte">Lecture des indicateurs</th><td>Chiffres récités</td><td>Décrit sans hiérarchie</td><td>Distingue CA brut / net</td><td>Relie chaque indicateur à un enjeu</td></tr>
+        <tr><th class="texte">Diagnostic par commercial</th><td>Confond les 3 cas</td><td>1 cas sur 3 juste</td><td>2 cas sur 3</td><td>3 causes distinctes, pièges évités</td></tr>
+        <tr><th class="texte">Pertinence du plan</th><td>Actions génériques</td><td>Actions sans indicateur</td><td>Actions reliées aux causes</td><td>Plan chiffré, priorisé, dans le budget</td></tr>
+        <tr><th class="texte">Posture & réponses au jury</th><td>Se justifie mal</td><td>Réponses hésitantes</td><td>Argumente ses choix</td><td>Défend et ajuste face à l'objection</td></tr>
+        <tr><th class="texte">Expression & support</th><td>Lit ses notes</td><td>Support surchargé</td><td>Clair et structuré</td><td>Convaincant, support au service du propos</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3>Questions à poser par le jury</h3>
+    <ul>
+      <li>« Sophie a le plus gros CA. Pourquoi ne pas la citer en modèle ? »</li>
+      <li>« Vous dites que Malik transforme mal. Son CA par visite est pourtant le meilleur — vous maintenez ? »</li>
+      <li>« Votre plan coûte combien, et quel indicateur chaque action fait-elle bouger ? »</li>
+      <li>« Si je double la prime sur le chiffre, qu'est-ce qui se passe le trimestre suivant ? »</li>
+    </ul>
+  </section>
+
+  <!-- ANIMATION -->
+  <section class="panneau" data-panneau="animation" hidden>
+    <h2>Conseils d'animation</h2>
+    <ul>
+      <li><b>Timing</b> : 40 + 30 + 30 min pour les phases écrites, puis ~15 min d'oral par équipe.</li>
+      <li><b>Le piège à surveiller</b> : les équipes couronnent Sophie et accusent le fournisseur. Laissez-les se tromper, le débrief n'en est que plus utile.</li>
+      <li><b>En binôme</b> : un calcule, l'autre vérifie — comme le duo attendu à l'examen.</li>
+      <li><b>Débrief</b> : faites verbaliser la différence CA brut / CA net ; c'est l'acquis clé du dossier.</li>
+      <li><b>Changer le code</b> et les chiffres : tout est en haut du fichier <code>index.html</code> (à venir), rien à recompiler.</li>
+    </ul>
+    <p><a href="index.html">← Revenir à l'épreuve</a></p>
+  </section>
+</main>
+
+<footer>Épreuve blanche NTC · Bloc 1 · usage interne formateur</footer>
+
+<script>
+  const CODE = 'duroc'; // garde légère ; à personnaliser
+  const porte = document.getElementById('porte'), contenu = document.getElementById('contenu');
+  function ouvrir() {
+    if (document.getElementById('code').value.trim().toLowerCase() === CODE) {
+      porte.hidden = true; contenu.hidden = false;
+    } else { document.getElementById('err').textContent = 'Code incorrect.'; }
+  }
+  document.getElementById('entrer').addEventListener('click', ouvrir);
+  document.getElementById('code').addEventListener('keydown', e => { if (e.key === 'Enter') ouvrir(); });
+
+  const onglets = document.querySelectorAll('.onglets button');
+  onglets.forEach(b => b.addEventListener('click', () => {
+    onglets.forEach(x => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('[data-panneau]').forEach(p => p.hidden = p.dataset.panneau !== b.dataset.p);
+  }));
+</script>
+</body>
+</html>
